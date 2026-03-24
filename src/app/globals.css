@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-manrope: "Manrope Variable", "Avenir Next", "Segoe UI", sans-serif;
+  --font-syne: "Syne Variable", "Avenir Next Condensed", "Trebuchet MS", sans-serif;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  color: #132238;
+  background-color: #fff8ee;
+  background-image:
+    radial-gradient(circle at top left, rgba(255, 122, 24, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 12%, rgba(87, 217, 213, 0.18), transparent 22%),
+    linear-gradient(180deg, #fffaf1 0%, #fff4e0 42%, #f7fffc 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    linear-gradient(rgba(19, 34, 56, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 34, 56, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 25%, transparent 85%);
+}
+
+@layer base {
+  * {
+    @apply border-white/20;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+
+  a,
+  button,
+  input {
+    @apply outline-none;
+  }
+
+  ::selection {
+    background: rgba(255, 122, 24, 0.24);
+    color: #132238;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .section-kicker {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/80 px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-ink/50 shadow-soft;
+  }
+}
